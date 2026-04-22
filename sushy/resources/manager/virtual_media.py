@@ -241,6 +241,10 @@ class VirtualMedia(base.ResourceBase):
                             payload['TransferProtocolType'] = "HTTPS"
                         elif payload['Image'].startswith('http://'):
                             payload['TransferProtocolType'] = "HTTP"
+                        elif payload['Image'].startswith('nfs://'):
+                            payload['TransferProtocolType'] = "NFS"
+                        else:
+                            raise
                         continue
 
                     # NOTE (iurygregory) we try to handle the case where a
